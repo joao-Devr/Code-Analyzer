@@ -11,10 +11,11 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip \
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
     && pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+
 
 # Coleta arquivos estáticos (CSS/JS/SVG) sem gravar chave real na imagem
 RUN SECRET_KEY=build-only-placeholder python manage.py collectstatic --noinput
@@ -22,6 +23,7 @@ RUN SECRET_KEY=build-only-placeholder python manage.py collectstatic --noinput
 # Executa o container com usuário sem privilégios de root
 RUN adduser --disabled-password --gecos "" appuser \
     && chown -R appuser:appuser /app
+
 USER appuser
 
 EXPOSE 10000
