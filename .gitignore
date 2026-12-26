@@ -224,6 +224,7 @@ Diario_de_Contribuicoes.docx
 /Arquivos_de_teste/
 /Venv/
 /Gerarzip/
+/staticfiles/
 
 # Arquivos temporarios do sistema e de editores
 .DS_Store
