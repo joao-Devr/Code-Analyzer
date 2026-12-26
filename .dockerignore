@@ -1,0 +1,15 @@
+.git
+.github
+venv
+__pycache__
+*.pyc
+*.pyo
+.env
+db.sqlite3
+Arquivos de teste
+media
+*.md
+Diario_de_Contribuicoes.docx
+/Arquivos_de_teste/
+/Venv/
+/Gerarzip/
